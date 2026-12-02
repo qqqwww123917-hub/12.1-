@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Welcome to My Little World</title>
 
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@700;800&family=Patrick+Hand&display=swap" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@700;800&family=Patrick+Hand&display=swap">
 
 <style>
 :root {
@@ -14,6 +14,8 @@
   --paper: #eaf3fb;
   --ink2: #617b91;
   --blue: #a9cce7;
+  --yellow: #f3d58b;
+  --pink: #e9c5d0;
 }
 
 * {
@@ -24,17 +26,17 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
 }
 
 body {
-  font-family: "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  font-family: "Patrick Hand", cursive;
   color: var(--ink);
   background: var(--paper);
   overflow: hidden;
 }
 
-/* ===== 保留原来的蓝色背景，不做修改 ===== */
+/* 原来的蓝色背景，完整保留 */
 
 body::before {
   content: "";
@@ -42,304 +44,259 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-
   background:
     radial-gradient(1100px 650px at 18% 12%, rgba(205,233,255,.55), transparent 60%),
     radial-gradient(900px 600px at 85% 88%, rgba(215,244,226,.3), transparent 60%),
     radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
     radial-gradient(rgba(120,160,200,.08) 1px, transparent 1px);
-
   background-size: auto, auto, 26px 26px, 14px 14px;
   background-position: 0 0, 0 0, 0 0, 7px 9px;
 }
 
-/* ===== 首页 ===== */
+/* 主场景 */
 
 #splash {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  transition: opacity .7s ease, transform .7s ease;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+  transition: opacity .8s ease, transform .8s ease;
 }
 
 #splash.leave {
   opacity: 0;
-  transform: scale(.985);
+  transform: scale(1.025);
 }
 
 .scene {
   position: relative;
-  width: min(1080px, 94vw);
+  width: min(100vw, 1600px);
   aspect-ratio: 2047 / 1152;
+  isolation: isolate;
 }
 
-/* 原来的女孩插画：保留图片和比例 */
+/* 插画成为整个场景的一部分，不再添加悬浮阴影 */
 
-.scene img {
+.artwork {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(6px 10px 14px rgba(80,120,160,.22));
-  animation: gentleFloat 5s ease-in-out infinite;
-  transform-origin: center;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* ===== 标题：轻快手写涂鸦风 ===== */
+/* 文字区域 */
 
-.welcome-title {
+.intro {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   left: 11.5%;
-  top: 17%;
-  width: 48%;
-  color: var(--ink);
+  top: 16%;
+  width: 43%;
   transform: rotate(-2deg);
-  animation: titleEnter 1s .2s both;
+  animation: introIn 1.1s .2s both;
 }
 
-.welcome-small {
-  display: block;
-  font-family: "Patrick Hand", cursive;
-  font-size: clamp(21px, 3vw, 34px);
-  letter-spacing: .06em;
-  margin-bottom: 1px;
-  color: #617f99;
-  transform: rotate(-1deg);
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7799b3;
+  font-size: clamp(15px, 1.8vw, 23px);
+  letter-spacing: .12em;
+  margin-bottom: 12px;
 }
 
-.welcome-big {
-  display: block;
-  font-family: "Baloo 2", "Patrick Hand", sans-serif;
-  font-weight: 800;
-  font-size: clamp(39px, 5.4vw, 68px);
-  line-height: .88;
+.intro-kicker::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: #9bbbd4;
+  border-radius: 50%;
+}
+
+.intro h1 {
+  font-weight: normal;
+  font-size: clamp(42px, 6.5vw, 88px);
+  line-height: .85;
   letter-spacing: -.035em;
   color: #344b60;
-  text-shadow: 2px 3px 0 rgba(255,255,255,.55);
 }
 
-.welcome-big .world {
-  display: inline-block;
-  color: #719ab8;
-  transform: rotate(-2deg);
-  animation: wordWiggle 3.5s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-/* 手绘下划线 */
-
-.title-underline {
-  width: 62%;
-  height: 9px;
-  margin-top: 9px;
-  position: relative;
-}
-
-.title-underline::before,
-.title-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 3px;
-  border-radius: 50%;
-  background: #91b8d5;
-}
-
-.title-underline::before {
-  width: 100%;
-  top: 1px;
-  transform: rotate(-2deg);
-}
-
-.title-underline::after {
-  width: 35%;
-  top: 6px;
-  left: 12%;
-  opacity: .5;
-  transform: rotate(2deg);
-}
-
-/* 标题旁的小手绘注释 */
-
-.title-caption {
-  display: inline-block;
+.intro h1 span {
+  display: block;
+  color: #7399b8;
   margin-top: 10px;
-  margin-left: 5px;
-  font-family: "Patrick Hand", cursive;
-  font-size: clamp(12px, 1.45vw, 16px);
-  letter-spacing: .08em;
-  color: #7794aa;
-  transform: rotate(-1deg);
+  margin-left: 7%;
 }
 
-/* ===== 少量灵动装饰 ===== */
+.intro-caption {
+  margin-top: 22px;
+  margin-left: 5px;
+  font-size: clamp(14px, 1.6vw, 20px);
+  color: #7895aa;
+  letter-spacing: .06em;
+}
 
-.doodle {
+/* 小型手绘装饰 */
+
+.spark {
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  line-height: 1;
+  color: var(--yellow);
+  animation: sparkle 3s ease-in-out infinite;
 }
 
-.doodle-star {
-  color: #e7bd70;
-  font-size: clamp(20px, 2.8vw, 32px);
-  animation: starTwinkle 2.8s ease-in-out infinite;
+.spark-a {
+  top: 13%;
+  left: 52%;
+  font-size: clamp(22px, 3vw, 38px);
 }
 
-.doodle-star.one {
-  left: 48%;
-  top: 15%;
+.spark-b {
+  top: 39%;
+  left: 7%;
+  font-size: clamp(17px, 2vw, 27px);
+  color: #8eb4d2;
+  animation-delay: .8s;
 }
 
-.doodle-star.two {
-  right: 8%;
-  top: 29%;
-  font-size: clamp(17px, 2.2vw, 25px);
-  animation-delay: .9s;
-}
-
-.doodle-star.three {
-  right: 43%;
-  bottom: 13%;
-  color: #91b8d5;
-  font-size: clamp(15px, 2vw, 23px);
-  animation-delay: 1.5s;
-}
-
-/* 手绘小弧线 */
-
-.doodle-curve {
-  position: absolute;
-  z-index: 3;
+.spark-c {
   right: 10%;
-  top: 43%;
-  width: 34px;
-  height: 17px;
-  border-top: 2px solid #91b8d5;
-  border-radius: 50%;
-  transform: rotate(25deg);
-  opacity: .8;
-  animation: curveWiggle 3s ease-in-out infinite;
+  top: 24%;
+  font-size: clamp(20px, 2.5vw, 32px);
+  color: var(--pink);
+  animation-delay: 1.4s;
 }
 
-/* ===== 打字提示：小巧，不做悬浮大标签 ===== */
+.spark-d {
+  right: 21%;
+  bottom: 12%;
+  font-size: clamp(16px, 2vw, 25px);
+  animation-delay: .5s;
+}
 
-.typing-note {
+/* 漂浮小字 */
+
+.floating-note {
   position: absolute;
   z-index: 4;
-  right: 13%;
-  top: 54%;
-  font-family: "Patrick Hand", cursive;
-  font-size: clamp(13px, 1.7vw, 18px);
-  color: #617f99;
-  letter-spacing: .06em;
-  transform: rotate(4deg);
-  animation: noteFloat 3s ease-in-out infinite;
+  right: 12%;
+  top: 55%;
+  color: #6488a3;
+  font-size: clamp(15px, 1.8vw, 22px);
+  transform: rotate(7deg);
+  animation: noteBob 3.5s ease-in-out infinite;
 }
 
-.typing-dots {
-  display: inline-flex;
-  gap: 3px;
-  margin-left: 3px;
-  vertical-align: middle;
-}
-
-.typing-dots i {
+.floating-note small {
   display: block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #719ab8;
-  animation: typing 1s infinite;
+  font-size: .7em;
+  opacity: .7;
+  letter-spacing: .1em;
 }
 
-.typing-dots i:nth-child(2) {
-  animation-delay: .15s;
-}
-
-.typing-dots i:nth-child(3) {
-  animation-delay: .3s;
-}
-
-/* ===== 加载条 ===== */
+/* 加载区域 */
 
 .loader {
   position: absolute;
   z-index: 5;
   left: 11.5%;
-  top: 68.5%;
+  top: 69%;
   width: 33%;
-  animation: loaderEnter 1s .5s both;
+  animation: introIn 1s .7s both;
 }
 
-.loader .row {
+.loader-top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  font-family: "Patrick Hand", cursive;
-  font-size: clamp(10px, 1.2vw, 14px);
+  margin-bottom: 9px;
+  color: #617b91;
+  font-size: clamp(11px, 1.25vw, 15px);
   letter-spacing: .1em;
-  color: var(--ink2);
-  margin-bottom: 8px;
 }
 
-.loader .row b {
+#percent {
   font-family: "Baloo 2", sans-serif;
-  font-size: clamp(13px, 1.5vw, 18px);
-  color: #2b3f52;
+  color: #344b60;
+  font-size: clamp(16px, 1.7vw, 22px);
 }
 
 .track {
-  height: 16px;
-  border: 2px solid #bcd6ea;
-  border-radius: 999px;
-  background: rgba(255,255,255,.85);
+  height: 13px;
+  padding: 2px;
+  border: 1.5px solid #a9c9e1;
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
   overflow: hidden;
-  box-shadow: 2px 3px 0 rgba(70,110,150,.15);
 }
 
 .fill {
   height: 100%;
-  width: 0;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #ffe28a,
-    #ffd7e3 45%,
-    #cde9ff
-  );
+  width: 0%;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #f4d88d, #f1cbd6, #a9d1eb);
   transition: width .08s linear;
-  position: relative;
 }
 
-.fill::after {
-  content: "";
+.loader-foot {
+  margin-top: 9px;
+  color: #8aa4b8;
+  font-size: clamp(11px, 1.2vw, 14px);
+  letter-spacing: .06em;
+}
+
+/* 鼠标互动层 */
+
+.scene-decoration {
   position: absolute;
-  right: 5px;
-  top: 2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.9);
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
-/* ===== 动画 ===== */
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.parallax {
+  transition: transform .3s ease-out;
+  will-change: transform;
 }
 
-@keyframes titleEnter {
+/* 完成后的提示 */
+
+.done {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  background: var(--paper);
+  text-align: center;
+}
+
+.done h2 {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: normal;
+}
+
+.done p {
+  margin-top: 12px;
+  color: var(--ink2);
+  font-size: 19px;
+}
+
+/* 动画 */
+
+@keyframes introIn {
   from {
     opacity: 0;
-    transform: translateY(12px) rotate(-2deg);
+    transform: translateY(22px) rotate(-2deg);
   }
   to {
     opacity: 1;
@@ -347,125 +304,83 @@ body::before {
   }
 }
 
-@keyframes loaderEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes wordWiggle {
-  0%, 85%, 100% { transform: rotate(-2deg); }
-  90% { transform: rotate(1deg); }
-  95% { transform: rotate(-3deg); }
-}
-
-@keyframes starTwinkle {
+@keyframes sparkle {
   0%, 100% {
-    opacity: .45;
-    transform: scale(.85) rotate(-10deg);
+    opacity: .5;
+    scale: .85;
+    rotate: -8deg;
   }
   50% {
     opacity: 1;
-    transform: scale(1.18) rotate(12deg);
+    scale: 1.18;
+    rotate: 10deg;
   }
 }
 
-@keyframes noteFloat {
-  0%, 100% { transform: translateY(0) rotate(4deg); }
-  50% { transform: translateY(-4px) rotate(1deg); }
-}
-
-@keyframes curveWiggle {
-  0%, 100% { transform: rotate(25deg) translateY(0); }
-  50% { transform: rotate(17deg) translateY(-3px); }
-}
-
-@keyframes typing {
-  0%, 60%, 100% {
-    opacity: .25;
-    transform: translateY(0);
+@keyframes noteBob {
+  0%, 100% {
+    translate: 0 0;
+    rotate: 7deg;
   }
-  30% {
-    opacity: 1;
-    transform: translateY(-4px);
+  50% {
+    translate: 0 -9px;
+    rotate: 3deg;
   }
 }
 
-/* ===== 手机端 ===== */
+/* 手机端 */
 
 @media (max-width: 720px) {
   #splash {
-    padding: 10px;
+    min-height: 0;
+    padding: 12px;
   }
 
   .scene {
     width: 100%;
-    aspect-ratio: auto;
   }
 
-  .scene img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .welcome-title {
-    left: 8%;
-    top: 15%;
+  .intro {
+    left: 7%;
+    top: 14%;
     width: 55%;
   }
 
-  .welcome-small {
-    font-size: clamp(17px, 5vw, 25px);
+  .intro h1 {
+    font-size: clamp(30px, 8vw, 50px);
   }
 
-  .welcome-big {
-    font-size: clamp(27px, 7vw, 43px);
+  .intro-kicker {
+    font-size: 13px;
+    margin-bottom: 8px;
   }
 
-  .title-caption {
-    font-size: 11px;
-  }
-
-  .loader {
-    left: 9%;
-    top: 67%;
-    width: 40%;
-  }
-
-  .typing-note {
-    right: 5%;
-    top: 53%;
+  .intro-caption {
+    margin-top: 12px;
     font-size: 12px;
   }
 
-  .doodle-star.one {
-    left: 55%;
+  .loader {
+    left: 8%;
+    top: 70%;
+    width: 43%;
   }
 
-  .doodle-star.two {
-    right: 5%;
+  .floating-note {
+    right: 6%;
+    top: 55%;
+    font-size: 13px;
   }
 
-  .doodle-curve {
-    right: 7%;
+  .spark-a {
+    left: 57%;
   }
 }
 
-/* 减少动态效果的系统设置 */
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -474,99 +389,121 @@ body::before {
 <body>
 
 <section id="splash">
-  <div class="scene">
+  <div class="scene" id="scene">
 
-    <!-- 原来的女孩插画：保持不变 -->
+    <!-- 原来的女孩插画：不替换、不裁剪 -->
     <img
+      class="artwork"
       src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fk4nbGmtPoNnnpxHOaUc5vHdnzf"
       alt="蓝色手账风女孩坐在电脑前"
-    />
+    >
 
-    <!-- 手写标题 -->
-    <div class="welcome-title">
-      <span class="welcome-small">WELCOME TO</span>
-
-      <span class="welcome-big">
-        MY LITTLE<br>
-        <span class="world">WORLD!</span>
-      </span>
-
-      <div class="title-underline"></div>
-
-      <span class="title-caption">a little world of my own ✧</span>
+    <!-- 标题 -->
+    <div class="intro parallax" data-depth="0.35">
+      <div class="intro-kicker">A LITTLE SPACE FOR ME</div>
+      <h1>
+        WELCOME TO
+        <span>MY LITTLE<br>WORLD!</span>
+      </h1>
+      <div class="intro-caption">ideas, stories & little adventures ✦</div>
     </div>
 
-    <!-- 手绘星星 -->
-    <span class="doodle doodle-star one">✧</span>
-    <span class="doodle doodle-star two">✦</span>
-    <span class="doodle doodle-star three">✳</span>
-    <span class="doodle-curve"></span>
+    <!-- 手绘装饰 -->
+    <div class="scene-decoration">
+      <span class="spark spark-a parallax" data-depth="1.2">✧</span>
+      <span class="spark spark-b parallax" data-depth="0.8">✳</span>
+      <span class="spark spark-c parallax" data-depth="1.5">✦</span>
+      <span class="spark spark-d parallax" data-depth="0.6">✧</span>
+    </div>
 
-    <!-- 打字提示 -->
-    <div class="typing-note">
-      typing
-      <span class="typing-dots">
-        <i></i>
-        <i></i>
-        <i></i>
-      </span>
+    <!-- 漂浮小字 -->
+    <div class="floating-note parallax" data-depth="0.9">
+      just a little world
+      <small>made with imagination ♡</small>
     </div>
 
     <!-- 加载条 -->
     <div class="loader">
-      <div class="row">
-        <span>LOADING MY PORTFOLIO</span>
-        <b id="percent">1%</b>
+      <div class="loader-top">
+        <span>LOADING MY LITTLE WORLD</span>
+        <b id="percent">0%</b>
       </div>
-
       <div class="track">
         <div class="fill" id="fill"></div>
       </div>
+      <div class="loader-foot">please wait, something lovely is coming...</div>
     </div>
 
   </div>
 </section>
 
+<main class="done" id="done">
+  <div>
+    <h2>Welcome to my world! ✦</h2>
+    <p>Taking you somewhere lovely...</p>
+  </div>
+</main>
+
 <script>
-  // 加载完成后进入 About 页面
-  const NEXT_PAGE_URL = "about.html";
+const NEXT_PAGE_URL = "about.html";
 
-  const fill = document.getElementById("fill");
-  const percent = document.getElementById("percent");
-  const splash = document.getElementById("splash");
+const fill = document.getElementById("fill");
+const percent = document.getElementById("percent");
+const splash = document.getElementById("splash");
+const scene = document.getElementById("scene");
 
-  const DURATION = 3600;
-  const start = performance.now();
+const DURATION = 4200;
+const start = performance.now();
 
-  function ease(k) {
-    return k < .5
-      ? 2 * k * k
-      : 1 - Math.pow(-2 * k + 2, 2) / 2;
+function ease(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function tick(now) {
+  const progress = Math.min(1, (now - start) / DURATION);
+  const value = Math.round(ease(progress) * 100);
+
+  fill.style.width = value + "%";
+  percent.textContent = value + "%";
+
+  if (progress < 1) {
+    requestAnimationFrame(tick);
+  } else {
+    setTimeout(finish, 500);
   }
+}
 
-  function tick(now) {
-    const k = Math.min(1, (now - start) / DURATION);
-    const p = Math.max(1, Math.round(ease(k) * 100));
+function finish() {
+  splash.classList.add("leave");
 
-    fill.style.width = p + "%";
-    percent.textContent = p + "%";
+  setTimeout(() => {
+    window.location.href = NEXT_PAGE_URL;
+  }, 800);
+}
 
-    if (k < 1) {
-      requestAnimationFrame(tick);
-    } else {
-      setTimeout(finish, 350);
-    }
-  }
+requestAnimationFrame(tick);
 
-  requestAnimationFrame(tick);
+/* 鼠标移动：装饰产生轻微视差，不移动整张插画 */
 
-  function finish() {
-    splash.classList.add("leave");
+const decorations = document.querySelectorAll(".parallax");
 
-    setTimeout(() => {
-      window.location.href = NEXT_PAGE_URL;
-    }, 600);
-  }
+scene.addEventListener("pointermove", (event) => {
+  const rect = scene.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+  decorations.forEach((item) => {
+    const depth = Number(item.dataset.depth || 1);
+    item.style.transform =
+      `translate(${x * depth * 13}px, ${y * depth * 13}px)`;
+  });
+});
+
+scene.addEventListener("pointerleave", () => {
+  decorations.forEach((item) => {
+    item.style.transform = "";
+  });
+});
 </script>
 
 </body>
