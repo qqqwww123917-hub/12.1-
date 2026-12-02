@@ -34,7 +34,7 @@ body {
   overflow: hidden;
 }
 
-/* ===== 背景纸张纹理 ===== */
+/* ===== 保留原来的蓝色背景，不做修改 ===== */
 
 body::before {
   content: "";
@@ -53,7 +53,7 @@ body::before {
   background-position: 0 0, 0 0, 0 0, 7px 9px;
 }
 
-/* ===== 第一幕：加载页面 ===== */
+/* ===== 首页 ===== */
 
 #splash {
   position: relative;
@@ -77,7 +77,7 @@ body::before {
   aspect-ratio: 2047 / 1152;
 }
 
-/* 原始插画 */
+/* 原来的女孩插画：保留图片和比例 */
 
 .scene img {
   width: 100%;
@@ -85,95 +85,175 @@ body::before {
   object-fit: contain;
   display: block;
   filter: drop-shadow(6px 10px 14px rgba(80,120,160,.22));
-
-  animation: gentleFloat 4.5s ease-in-out infinite;
+  animation: gentleFloat 5s ease-in-out infinite;
   transform-origin: center;
 }
 
-/* ===== 手写标题 ===== */
+/* ===== 标题：轻快手写涂鸦风 ===== */
 
 .welcome-title {
   position: absolute;
   z-index: 3;
   left: 11.5%;
   top: 17%;
-  width: 47%;
-
-  color: #344b60;
-  font-family: "Patrick Hand", cursive;
-  font-weight: normal;
-  line-height: .95;
-  letter-spacing: .015em;
-
+  width: 48%;
+  color: var(--ink);
   transform: rotate(-2deg);
-  animation: titleAppear 1s ease both;
+  animation: titleEnter 1s .2s both;
 }
 
 .welcome-small {
   display: block;
-  font-size: clamp(23px, 3.4vw, 42px);
-  margin-bottom: 5px;
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(21px, 3vw, 34px);
+  letter-spacing: .06em;
+  margin-bottom: 1px;
+  color: #617f99;
+  transform: rotate(-1deg);
 }
 
 .welcome-big {
   display: block;
-  font-size: clamp(34px, 5.2vw, 66px);
-  line-height: .95;
+  font-family: "Baloo 2", "Patrick Hand", sans-serif;
+  font-weight: 800;
+  font-size: clamp(39px, 5.4vw, 68px);
+  line-height: .88;
+  letter-spacing: -.035em;
+  color: #344b60;
+  text-shadow: 2px 3px 0 rgba(255,255,255,.55);
 }
 
-.welcome-big span {
+.welcome-big .world {
+  display: inline-block;
   color: #719ab8;
+  transform: rotate(-2deg);
+  animation: wordWiggle 3.5s ease-in-out infinite;
+  transform-origin: center bottom;
 }
 
-/* 标题旁边的小涂鸦 */
-
-.title-star {
-  position: absolute;
-  right: 4%;
-  top: 12%;
-  color: #e6b967;
-  font-size: clamp(20px, 3vw, 34px);
-  animation: starTwinkle 2.4s ease-in-out infinite;
-}
+/* 手绘下划线 */
 
 .title-underline {
-  width: 65%;
-  height: 3px;
-  margin-top: 12px;
-  background: #9bbbd4;
-  border-radius: 50%;
-  transform: rotate(-2deg);
-  opacity: .8;
+  width: 62%;
+  height: 9px;
+  margin-top: 9px;
+  position: relative;
 }
 
-/* ===== 人物动态装饰 ===== */
+.title-underline::before,
+.title-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 3px;
+  border-radius: 50%;
+  background: #91b8d5;
+}
 
-/* 轻轻跳动的打字提示 */
+.title-underline::before {
+  width: 100%;
+  top: 1px;
+  transform: rotate(-2deg);
+}
+
+.title-underline::after {
+  width: 35%;
+  top: 6px;
+  left: 12%;
+  opacity: .5;
+  transform: rotate(2deg);
+}
+
+/* 标题旁的小手绘注释 */
+
+.title-caption {
+  display: inline-block;
+  margin-top: 10px;
+  margin-left: 5px;
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(12px, 1.45vw, 16px);
+  letter-spacing: .08em;
+  color: #7794aa;
+  transform: rotate(-1deg);
+}
+
+/* ===== 少量灵动装饰 ===== */
+
+.doodle {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.doodle-star {
+  color: #e7bd70;
+  font-size: clamp(20px, 2.8vw, 32px);
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.doodle-star.one {
+  left: 48%;
+  top: 15%;
+}
+
+.doodle-star.two {
+  right: 8%;
+  top: 29%;
+  font-size: clamp(17px, 2.2vw, 25px);
+  animation-delay: .9s;
+}
+
+.doodle-star.three {
+  right: 43%;
+  bottom: 13%;
+  color: #91b8d5;
+  font-size: clamp(15px, 2vw, 23px);
+  animation-delay: 1.5s;
+}
+
+/* 手绘小弧线 */
+
+.doodle-curve {
+  position: absolute;
+  z-index: 3;
+  right: 10%;
+  top: 43%;
+  width: 34px;
+  height: 17px;
+  border-top: 2px solid #91b8d5;
+  border-radius: 50%;
+  transform: rotate(25deg);
+  opacity: .8;
+  animation: curveWiggle 3s ease-in-out infinite;
+}
+
+/* ===== 打字提示：小巧，不做悬浮大标签 ===== */
 
 .typing-note {
   position: absolute;
   z-index: 4;
   right: 13%;
-  top: 53%;
-
-  color: #557995;
+  top: 54%;
   font-family: "Patrick Hand", cursive;
-  font-size: clamp(13px, 1.8vw, 19px);
-  letter-spacing: .08em;
-
-  transform: rotate(5deg);
-  animation: noteFloat 2.5s ease-in-out infinite;
+  font-size: clamp(13px, 1.7vw, 18px);
+  color: #617f99;
+  letter-spacing: .06em;
+  transform: rotate(4deg);
+  animation: noteFloat 3s ease-in-out infinite;
 }
 
 .typing-dots {
   display: inline-flex;
-  gap: 4px;
-  margin-left: 4px;
+  gap: 3px;
+  margin-left: 3px;
+  vertical-align: middle;
 }
 
 .typing-dots i {
-  width: 5px;
-  height: 5px;
+  display: block;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background: #719ab8;
   animation: typing 1s infinite;
@@ -187,36 +267,6 @@ body::before {
   animation-delay: .3s;
 }
 
-/* 周围的手绘星星 */
-
-.doodle {
-  position: absolute;
-  z-index: 3;
-  color: #e7bd70;
-  font-size: clamp(17px, 2.5vw, 27px);
-  pointer-events: none;
-}
-
-.doodle.one {
-  right: 8%;
-  top: 30%;
-  animation: starTwinkle 2s infinite;
-}
-
-.doodle.two {
-  right: 44%;
-  bottom: 14%;
-  color: #8eb4d2;
-  animation: starTwinkle 2.8s .5s infinite;
-}
-
-.doodle.three {
-  left: 48%;
-  top: 18%;
-  color: #e8c8cf;
-  animation: starTwinkle 2.3s .8s infinite;
-}
-
 /* ===== 加载条 ===== */
 
 .loader {
@@ -225,13 +275,14 @@ body::before {
   left: 11.5%;
   top: 68.5%;
   width: 33%;
+  animation: loaderEnter 1s .5s both;
 }
 
 .loader .row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-
+  font-family: "Patrick Hand", cursive;
   font-size: clamp(10px, 1.2vw, 14px);
   letter-spacing: .1em;
   color: var(--ink2);
@@ -248,7 +299,7 @@ body::before {
   height: 16px;
   border: 2px solid #bcd6ea;
   border-radius: 999px;
-  background: #fff;
+  background: rgba(255,255,255,.85);
   overflow: hidden;
   box-shadow: 2px 3px 0 rgba(70,110,150,.15);
 }
@@ -257,89 +308,35 @@ body::before {
   height: 100%;
   width: 0;
   border-radius: 999px;
-
   background: linear-gradient(
     90deg,
     #ffe28a,
     #ffd7e3 45%,
     #cde9ff
   );
-
   transition: width .08s linear;
+  position: relative;
 }
 
-/* ===== 第二幕：加载完成后的页面 ===== */
-
-#next {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 28px;
-
-  background: var(--paper);
-  padding: 24px;
-}
-
-#next h2 {
-  font-family: "Baloo 2", sans-serif;
-  font-size: clamp(26px, 4vw, 40px);
-  color: var(--ink);
-}
-
-#next p {
-  color: var(--ink2);
-  letter-spacing: .08em;
-}
-
-.cards {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.card {
-  border: 2px dashed #9cc4e4;
-  border-radius: 18px;
-  background: rgba(255,255,255,.6);
-  padding: 22px 30px;
-  min-width: 150px;
-  text-align: center;
-  box-shadow: 2px 3px 0 rgba(70,110,150,.15);
-  transition: transform .25s ease, background .25s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px) rotate(-2deg);
-  background: white;
-}
-
-.card h3 {
-  font-family: "Baloo 2", sans-serif;
-  margin-bottom: 6px;
-}
-
-.card span {
-  font-size: 14px;
-  color: var(--ink2);
+.fill::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
 }
 
 /* ===== 动画 ===== */
 
 @keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
-@keyframes titleAppear {
+@keyframes titleEnter {
   from {
     opacity: 0;
     transform: translateY(12px) rotate(-2deg);
@@ -350,24 +347,42 @@ body::before {
   }
 }
 
+@keyframes loaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordWiggle {
+  0%, 85%, 100% { transform: rotate(-2deg); }
+  90% { transform: rotate(1deg); }
+  95% { transform: rotate(-3deg); }
+}
+
 @keyframes starTwinkle {
   0%, 100% {
-    opacity: .55;
+    opacity: .45;
     transform: scale(.85) rotate(-10deg);
   }
   50% {
     opacity: 1;
-    transform: scale(1.2) rotate(10deg);
+    transform: scale(1.18) rotate(12deg);
   }
 }
 
 @keyframes noteFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(5deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(2deg);
-  }
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes curveWiggle {
+  0%, 100% { transform: rotate(25deg) translateY(0); }
+  50% { transform: rotate(17deg) translateY(-3px); }
 }
 
 @keyframes typing {
@@ -377,7 +392,7 @@ body::before {
   }
   30% {
     opacity: 1;
-    transform: translateY(-5px);
+    transform: translateY(-4px);
   }
 }
 
@@ -406,11 +421,15 @@ body::before {
   }
 
   .welcome-small {
-    font-size: clamp(19px, 5vw, 29px);
+    font-size: clamp(17px, 5vw, 25px);
   }
 
   .welcome-big {
-    font-size: clamp(25px, 6.5vw, 39px);
+    font-size: clamp(27px, 7vw, 43px);
+  }
+
+  .title-caption {
+    font-size: 11px;
   }
 
   .loader {
@@ -425,8 +444,16 @@ body::before {
     font-size: 12px;
   }
 
-  .doodle.one {
+  .doodle-star.one {
+    left: 55%;
+  }
+
+  .doodle-star.two {
     right: 5%;
+  }
+
+  .doodle-curve {
+    right: 7%;
   }
 }
 
@@ -446,13 +473,10 @@ body::before {
 
 <body>
 
-<!-- 第一幕：加载动画 -->
-
 <section id="splash">
-
   <div class="scene">
 
-    <!-- 原来的女孩插画 -->
+    <!-- 原来的女孩插画：保持不变 -->
     <img
       src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fk4nbGmtPoNnnpxHOaUc5vHdnzf"
       alt="蓝色手账风女孩坐在电脑前"
@@ -461,15 +485,24 @@ body::before {
     <!-- 手写标题 -->
     <div class="welcome-title">
       <span class="welcome-small">WELCOME TO</span>
+
       <span class="welcome-big">
         MY LITTLE<br>
-        <span>WORLD!</span>
+        <span class="world">WORLD!</span>
       </span>
+
       <div class="title-underline"></div>
-      <span class="title-star">✦</span>
+
+      <span class="title-caption">a little world of my own ✧</span>
     </div>
 
-    <!-- 打字动态提示 -->
+    <!-- 手绘星星 -->
+    <span class="doodle doodle-star one">✧</span>
+    <span class="doodle doodle-star two">✦</span>
+    <span class="doodle doodle-star three">✳</span>
+    <span class="doodle-curve"></span>
+
+    <!-- 打字提示 -->
     <div class="typing-note">
       typing
       <span class="typing-dots">
@@ -479,14 +512,8 @@ body::before {
       </span>
     </div>
 
-    <!-- 手绘星星 -->
-    <span class="doodle one">✧</span>
-    <span class="doodle two">✦</span>
-    <span class="doodle three">✳</span>
-
     <!-- 加载条 -->
     <div class="loader">
-
       <div class="row">
         <span>LOADING MY PORTFOLIO</span>
         <b id="percent">1%</b>
@@ -495,51 +522,18 @@ body::before {
       <div class="track">
         <div class="fill" id="fill"></div>
       </div>
-
     </div>
 
   </div>
 </section>
 
-<!-- 第二幕：加载完成后的占位首页 -->
-
-<main id="next">
-
-  <h2>Hi, welcome to my little world! ✦</h2>
-
-  <p>加载完成，这里是下一页的占位区域。</p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>About</h3>
-      <span>关于我</span>
-    </div>
-
-    <div class="card">
-      <h3>Projects</h3>
-      <span>作品集合</span>
-    </div>
-
-    <div class="card">
-      <h3>Contact</h3>
-      <span>联系我</span>
-    </div>
-
-  </div>
-</main>
-
 <script>
-  // 如果要跳转到真实页面，在这里填写链接
-  // 例如：const NEXT_PAGE_URL = "about.html";
-  // 留空则展示下面的占位首页
-
-  const NEXT_PAGE_URL = "";
+  // 加载完成后进入 About 页面
+  const NEXT_PAGE_URL = "about.html";
 
   const fill = document.getElementById("fill");
   const percent = document.getElementById("percent");
   const splash = document.getElementById("splash");
-  const next = document.getElementById("next");
 
   const DURATION = 3600;
   const start = performance.now();
@@ -570,12 +564,7 @@ body::before {
     splash.classList.add("leave");
 
     setTimeout(() => {
-      if (NEXT_PAGE_URL) {
-        window.location.href = NEXT_PAGE_URL;
-      } else {
-        splash.style.display = "none";
-        next.style.display = "flex";
-      }
+      window.location.href = NEXT_PAGE_URL;
     }, 600);
   }
 </script>
