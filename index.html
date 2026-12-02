@@ -1,10 +1,10 @@
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的创作星球</title>
+  <title>My Little World</title>
 
   <style>
     * {
@@ -31,8 +31,7 @@
       grid-template-columns: 1fr 1fr;
       align-items: center;
       background-color: #d8ecf8;
-      background-image:
-        radial-gradient(#a7cde2 1px, transparent 1px);
+      background-image: radial-gradient(#a7cde2 1px, transparent 1px);
       background-size: 12px 12px;
     }
 
@@ -70,6 +69,7 @@
       letter-spacing: -.06em;
       text-shadow: 3px 3px #8fc1df, -2px -2px white;
       transform: rotate(-2deg);
+      margin-top: 18px;
     }
 
     h1 span {
@@ -263,16 +263,15 @@
     <section class="copy">
       <div class="welcome">WELCOME TO</div>
 
-     <h1>
-  MY LITTLE<br>
-  <span>CREATIVE</span><br>
-  PLANET!
-</h1>
+      <h1>
+        MY LITTLE<br>
+        <span>WORLD!</span>
+      </h1>
 
       <p class="subtitle">LOADING MY PORTFOLIO</p>
 
       <div class="charge-label">
-        <span>灵感能量加载中</span>
+        <span>MY CREATIVE ENERGY</span>
         <span id="percent">0%</span>
       </div>
 
@@ -281,11 +280,11 @@
       </div>
 
       <div class="hint">
-        ✦ 正在整理作品和奇思妙想…
+        ✦ Loading my ideas and creations...
       </div>
     </section>
 
-    <section class="scene" aria-label="漫画人物在桌前使用电脑">
+    <section class="scene" aria-label="A girl working at her computer">
       <div class="sun"></div>
 
       <span class="star one">✦</span>
@@ -316,7 +315,7 @@
       if (value < 100) {
         requestAnimationFrame(updateProgress);
       } else {
-        hint.textContent = "✦ 能量充满！正在进入我的创作星球…";
+        hint.textContent = "✦ All charged! Welcome to my world...";
 
         setTimeout(() => {
           window.location.href = "about.html";
@@ -329,3 +328,4 @@
 
 </body>
 </html>
+
