@@ -1,510 +1,259 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome to My Little World</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WELCOME TO MY WORLD! · 海洋蓝欢迎页</title>
 
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@700;800&family=Patrick+Hand&display=swap">
+  <style>
+    :root {
+      --ink: #344b60;
+      --paper: #eaf3fb;
+      --ink2: #617b91;
+      --blue: #a9cce7;
+    }
 
-<style>
-:root {
-  --ink: #344b60;
-  --paper: #eaf3fb;
-  --ink2: #617b91;
-  --blue: #a9cce7;
-  --yellow: #f3d58b;
-  --pink: #e9c5d0;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
 
-html, body {
-  width: 100%;
-  min-height: 100%;
-}
+    body {
+      font-family: "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
 
-body {
-  font-family: "Patrick Hand", cursive;
-  color: var(--ink);
-  background: var(--paper);
-  overflow: hidden;
-}
+    /* 蓝色水彩纸背景 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1100px 650px at 18% 12%,
+          rgba(205, 233, 255, .55), transparent 60%),
+        radial-gradient(900px 600px at 85% 88%,
+          rgba(215, 244, 226, .3), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, .35) 1px,
+          transparent 1px),
+        radial-gradient(rgba(120, 160, 200, .08) 1px,
+          transparent 1px);
+      background-size: auto, auto, 26px 26px, 14px 14px;
+      background-position: 0 0, 0 0, 0 0, 7px 9px;
+    }
 
-/* 原来的蓝色背景，完整保留 */
+    #splash {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity .7s ease, transform .7s ease;
+    }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(1100px 650px at 18% 12%, rgba(205,233,255,.55), transparent 60%),
-    radial-gradient(900px 600px at 85% 88%, rgba(215,244,226,.3), transparent 60%),
-    radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
-    radial-gradient(rgba(120,160,200,.08) 1px, transparent 1px);
-  background-size: auto, auto, 26px 26px, 14px 14px;
-  background-position: 0 0, 0 0, 0 0, 7px 9px;
-}
+    #splash.leave {
+      opacity: 0;
+      transform: scale(.985);
+    }
 
-/* 主场景 */
+    .scene {
+      position: relative;
+      width: min(1080px, 94vw);
+      aspect-ratio: 2047 / 1152;
+    }
 
-#splash {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100svh;
-  min-height: 560px;
-  display: grid;
-  place-items: center;
-  transition: opacity .8s ease, transform .8s ease;
-}
+    .scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(6px 10px 14px rgba(80, 120, 160, .22));
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
 
-#splash.leave {
-  opacity: 0;
-  transform: scale(1.025);
-}
+    .welcome-title {
+      position: absolute;
+      z-index: 3;
+      left: 11.5%;
+      top: 17%;
+      width: 48%;
+      color: var(--ink);
+      transform: rotate(-2deg);
+      animation: titleEnter 1s .2s both;
+    }
 
-.scene {
-  position: relative;
-  width: min(100vw, 1600px);
-  aspect-ratio: 2047 / 1152;
-  isolation: isolate;
-}
+    .welcome-small {
+      display: block;
+      font-size: clamp(21px, 3vw, 34px);
+      letter-spacing: .06em;
+      color: #617f99;
+    }
 
-/* 插画成为整个场景的一部分，不再添加悬浮阴影 */
+    .welcome-big {
+      display: block;
+      font-weight: 800;
+      font-size: clamp(39px, 5.4vw, 68px);
+      line-height: .88;
+      letter-spacing: -.035em;
+      color: #344b60;
+      text-shadow: 2px 3px 0 rgba(255, 255, 255, .55);
+    }
 
-.artwork {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  z-index: 1;
-  pointer-events: none;
-}
+    .welcome-big .world {
+      display: inline-block;
+      color: #719ab8;
+      animation: wordWiggle 3.5s ease-in-out infinite;
+    }
 
-/* 文字区域 */
+    .loader {
+      position: absolute;
+      z-index: 5;
+      left: 11.5%;
+      top: 68.5%;
+      width: 33%;
+    }
 
-.intro {
-  position: absolute;
-  z-index: 4;
-  left: 11.5%;
-  top: 16%;
-  width: 43%;
-  transform: rotate(-2deg);
-  animation: introIn 1.1s .2s both;
-}
+    .loader .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--ink2);
+    }
 
-.intro-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #7799b3;
-  font-size: clamp(15px, 1.8vw, 23px);
-  letter-spacing: .12em;
-  margin-bottom: 12px;
-}
+    .track {
+      height: 16px;
+      border: 2px solid #bcd6ea;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .85);
+      overflow: hidden;
+    }
 
-.intro-kicker::before {
-  content: "";
-  width: 34px;
-  height: 2px;
-  background: #9bbbd4;
-  border-radius: 50%;
-}
+    .fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe28a, #ffd7e3 45%, #cde9ff);
+      transition: width .08s linear;
+    }
 
-.intro h1 {
-  font-weight: normal;
-  font-size: clamp(42px, 6.5vw, 88px);
-  line-height: .85;
-  letter-spacing: -.035em;
-  color: #344b60;
-}
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
 
-.intro h1 span {
-  display: block;
-  color: #7399b8;
-  margin-top: 10px;
-  margin-left: 7%;
-}
+    @keyframes titleEnter {
+      from { opacity: 0; transform: translateY(12px) rotate(-2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(-2deg); }
+    }
 
-.intro-caption {
-  margin-top: 22px;
-  margin-left: 5px;
-  font-size: clamp(14px, 1.6vw, 20px);
-  color: #7895aa;
-  letter-spacing: .06em;
-}
+    @keyframes wordWiggle {
+      0%, 85%, 100% { transform: rotate(-2deg); }
+      90% { transform: rotate(1deg); }
+      95% { transform: rotate(-3deg); }
+    }
 
-/* 小型手绘装饰 */
+    @media (max-width: 720px) {
+      .scene {
+        width: 100%;
+        aspect-ratio: auto;
+      }
 
-.spark {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  color: var(--yellow);
-  animation: sparkle 3s ease-in-out infinite;
-}
+      .scene img {
+        height: auto;
+      }
 
-.spark-a {
-  top: 13%;
-  left: 52%;
-  font-size: clamp(22px, 3vw, 38px);
-}
+      .welcome-title {
+        left: 8%;
+        top: 15%;
+        width: 55%;
+      }
 
-.spark-b {
-  top: 39%;
-  left: 7%;
-  font-size: clamp(17px, 2vw, 27px);
-  color: #8eb4d2;
-  animation-delay: .8s;
-}
+      .welcome-big {
+        font-size: clamp(27px, 7vw, 43px);
+      }
 
-.spark-c {
-  right: 10%;
-  top: 24%;
-  font-size: clamp(20px, 2.5vw, 32px);
-  color: var(--pink);
-  animation-delay: 1.4s;
-}
-
-.spark-d {
-  right: 21%;
-  bottom: 12%;
-  font-size: clamp(16px, 2vw, 25px);
-  animation-delay: .5s;
-}
-
-/* 漂浮小字 */
-
-.floating-note {
-  position: absolute;
-  z-index: 4;
-  right: 12%;
-  top: 55%;
-  color: #6488a3;
-  font-size: clamp(15px, 1.8vw, 22px);
-  transform: rotate(7deg);
-  animation: noteBob 3.5s ease-in-out infinite;
-}
-
-.floating-note small {
-  display: block;
-  font-size: .7em;
-  opacity: .7;
-  letter-spacing: .1em;
-}
-
-/* 加载区域 */
-
-.loader {
-  position: absolute;
-  z-index: 5;
-  left: 11.5%;
-  top: 69%;
-  width: 33%;
-  animation: introIn 1s .7s both;
-}
-
-.loader-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 9px;
-  color: #617b91;
-  font-size: clamp(11px, 1.25vw, 15px);
-  letter-spacing: .1em;
-}
-
-#percent {
-  font-family: "Baloo 2", sans-serif;
-  color: #344b60;
-  font-size: clamp(16px, 1.7vw, 22px);
-}
-
-.track {
-  height: 13px;
-  padding: 2px;
-  border: 1.5px solid #a9c9e1;
-  border-radius: 30px;
-  background: rgba(255,255,255,.65);
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #f4d88d, #f1cbd6, #a9d1eb);
-  transition: width .08s linear;
-}
-
-.loader-foot {
-  margin-top: 9px;
-  color: #8aa4b8;
-  font-size: clamp(11px, 1.2vw, 14px);
-  letter-spacing: .06em;
-}
-
-/* 鼠标互动层 */
-
-.scene-decoration {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.parallax {
-  transition: transform .3s ease-out;
-  will-change: transform;
-}
-
-/* 完成后的提示 */
-
-.done {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  place-items: center;
-  background: var(--paper);
-  text-align: center;
-}
-
-.done h2 {
-  font-size: clamp(30px, 5vw, 54px);
-  font-weight: normal;
-}
-
-.done p {
-  margin-top: 12px;
-  color: var(--ink2);
-  font-size: 19px;
-}
-
-/* 动画 */
-
-@keyframes introIn {
-  from {
-    opacity: 0;
-    transform: translateY(22px) rotate(-2deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-2deg);
-  }
-}
-
-@keyframes sparkle {
-  0%, 100% {
-    opacity: .5;
-    scale: .85;
-    rotate: -8deg;
-  }
-  50% {
-    opacity: 1;
-    scale: 1.18;
-    rotate: 10deg;
-  }
-}
-
-@keyframes noteBob {
-  0%, 100% {
-    translate: 0 0;
-    rotate: 7deg;
-  }
-  50% {
-    translate: 0 -9px;
-    rotate: 3deg;
-  }
-}
-
-/* 手机端 */
-
-@media (max-width: 720px) {
-  #splash {
-    min-height: 0;
-    padding: 12px;
-  }
-
-  .scene {
-    width: 100%;
-  }
-
-  .intro {
-    left: 7%;
-    top: 14%;
-    width: 55%;
-  }
-
-  .intro h1 {
-    font-size: clamp(30px, 8vw, 50px);
-  }
-
-  .intro-kicker {
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-
-  .intro-caption {
-    margin-top: 12px;
-    font-size: 12px;
-  }
-
-  .loader {
-    left: 8%;
-    top: 70%;
-    width: 43%;
-  }
-
-  .floating-note {
-    right: 6%;
-    top: 55%;
-    font-size: 13px;
-  }
-
-  .spark-a {
-    left: 57%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-</style>
+      .loader {
+        left: 9%;
+        top: 67%;
+        width: 40%;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <section id="splash">
+    <div class="scene">
+      <!-- 把这里替换成你的女孩插画路径 -->
+      <img src="girl-illustration.png" alt="Girl sitting at a computer" />
 
-<section id="splash">
-  <div class="scene" id="scene">
-
-    <!-- 原来的女孩插画：不替换、不裁剪 -->
-    <img
-      class="artwork"
-      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fk4nbGmtPoNnnpxHOaUc5vHdnzf"
-      alt="蓝色手账风女孩坐在电脑前"
-    >
-
-    <!-- 标题 -->
-    <div class="intro parallax" data-depth="0.35">
-      <div class="intro-kicker">A LITTLE SPACE FOR ME</div>
-      <h1>
-        WELCOME TO
-        <span>MY LITTLE<br>WORLD!</span>
-      </h1>
-      <div class="intro-caption">ideas, stories & little adventures ✦</div>
-    </div>
-
-    <!-- 手绘装饰 -->
-    <div class="scene-decoration">
-      <span class="spark spark-a parallax" data-depth="1.2">✧</span>
-      <span class="spark spark-b parallax" data-depth="0.8">✳</span>
-      <span class="spark spark-c parallax" data-depth="1.5">✦</span>
-      <span class="spark spark-d parallax" data-depth="0.6">✧</span>
-    </div>
-
-    <!-- 漂浮小字 -->
-    <div class="floating-note parallax" data-depth="0.9">
-      just a little world
-      <small>made with imagination ♡</small>
-    </div>
-
-    <!-- 加载条 -->
-    <div class="loader">
-      <div class="loader-top">
-        <span>LOADING MY LITTLE WORLD</span>
-        <b id="percent">0%</b>
+      <div class="welcome-title">
+        <span class="welcome-small">WELCOME TO</span>
+        <span class="welcome-big">
+          MY LITTLE<br />
+          <span class="world">WORLD!</span>
+        </span>
       </div>
-      <div class="track">
-        <div class="fill" id="fill"></div>
+
+      <div class="loader">
+        <div class="row">
+          <span>LOADING MY PORTFOLIO</span>
+          <b id="percent">0%</b>
+        </div>
+        <div class="track">
+          <div class="fill" id="fill"></div>
+        </div>
       </div>
-      <div class="loader-foot">please wait, something lovely is coming...</div>
     </div>
+  </section>
 
-  </div>
-</section>
+  <script>
+    const NEXT_PAGE_URL = "about.html";
+    const fill = document.getElementById("fill");
+    const percent = document.getElementById("percent");
+    const splash = document.getElementById("splash");
 
-<main class="done" id="done">
-  <div>
-    <h2>Welcome to my world! ✦</h2>
-    <p>Taking you somewhere lovely...</p>
-  </div>
-</main>
+    const duration = 3600;
+    const start = performance.now();
 
-<script>
-const NEXT_PAGE_URL = "about.html";
+    function ease(k) {
+      return k < 0.5
+        ? 2 * k * k
+        : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    }
 
-const fill = document.getElementById("fill");
-const percent = document.getElementById("percent");
-const splash = document.getElementById("splash");
-const scene = document.getElementById("scene");
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const value = Math.round(ease(progress) * 100);
 
-const DURATION = 4200;
-const start = performance.now();
+      fill.style.width = value + "%";
+      percent.textContent = value + "%";
 
-function ease(t) {
-  return 1 - Math.pow(1 - t, 3);
-}
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          splash.classList.add("leave");
+          setTimeout(() => {
+            window.location.href = NEXT_PAGE_URL;
+          }, 700);
+        }, 350);
+      }
+    }
 
-function tick(now) {
-  const progress = Math.min(1, (now - start) / DURATION);
-  const value = Math.round(ease(progress) * 100);
-
-  fill.style.width = value + "%";
-  percent.textContent = value + "%";
-
-  if (progress < 1) {
     requestAnimationFrame(tick);
-  } else {
-    setTimeout(finish, 500);
-  }
-}
-
-function finish() {
-  splash.classList.add("leave");
-
-  setTimeout(() => {
-    window.location.href = NEXT_PAGE_URL;
-  }, 800);
-}
-
-requestAnimationFrame(tick);
-
-/* 鼠标移动：装饰产生轻微视差，不移动整张插画 */
-
-const decorations = document.querySelectorAll(".parallax");
-
-scene.addEventListener("pointermove", (event) => {
-  const rect = scene.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - 0.5;
-  const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-  decorations.forEach((item) => {
-    const depth = Number(item.dataset.depth || 1);
-    item.style.transform =
-      `translate(${x * depth * 13}px, ${y * depth * 13}px)`;
-  });
-});
-
-scene.addEventListener("pointerleave", () => {
-  decorations.forEach((item) => {
-    item.style.transform = "";
-  });
-});
-</script>
-
+  </script>
 </body>
 </html>
