@@ -1,251 +1,566 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的创作星球</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to My Moon!</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: #dceaf0;
-      font-family: Arial, "Noto Sans SC", sans-serif;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
 
-    .intro {
-      width: min(1160px, calc((100vw - 36px) * 16 / 9), calc((100vh - 36px) * 16 / 9));
-      aspect-ratio: 16 / 9;
-      position: relative;
-      overflow: hidden;
-      padding: clamp(24px, 5vw, 65px);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      background-color: #fbf9f0;
-      background-image: radial-gradient(#d8d4c6 1px, transparent 1px);
-      background-size: 12px 12px;
-    }
+:root {
+  --pink: #f3cbd7;
+  --dark: #563c49;
+  --rose: #cf7896;
+  --yellow: #ffe58c;
+  --cream: #fff8ef;
+}
 
-    .intro::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 5% 100%, #d4e8ef 0 19%, transparent 44%),
-        radial-gradient(ellipse at -3% 65%, #c5dce7 0 13%, transparent 35%),
-        radial-gradient(ellipse at 12% 110%, #e8e1c8 0 24%, transparent 48%);
-    }
+* { box-sizing: border-box; }
 
-    .copy {
-      position: relative;
-      z-index: 2;
-      align-self: start;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--dark);
+  font-family: 'Nunito', sans-serif;
+  background:
+    radial-gradient(ellipse at 18% 20%, #fff0f1 0%, transparent 35%),
+    radial-gradient(ellipse at 85% 80%, #e9afc1 0%, transparent 40%),
+    linear-gradient(135deg, #f7dce2, #efbdce 55%, #f8dce1);
+}
 
-    .welcome {
-      color: #28201e;
-      font-size: clamp(30px, 6vw, 70px);
-      font-weight: 1000;
-      letter-spacing: -.06em;
-      text-shadow: 3px 3px #d4e8ef, -2px -2px white;
-      transform: rotate(-3deg);
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .17;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
 
-    h1 {
-      color: #292322;
-      font-size: clamp(36px, 6vw, 74px);
-      font-weight: 1000;
-      line-height: .98;
-      letter-spacing: -.06em;
-      text-shadow: 3px 3px #d4e8ef, -2px -2px white;
-      transform: rotate(-2deg);
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    h1 span { color: #709caf; }
+.page {
+  width: min(1440px, 100%);
+  min-height: 100svh;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  padding: 0 6.5%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
 
-    .subtitle {
-      margin: 17px 0 28px;
-      font: italic 11px monospace;
-      letter-spacing: .12em;
-    }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+  position: relative;
+  z-index: 2;
+}
 
-    .charge-label {
-      display: flex;
-      justify-content: space-between;
-      max-width: 290px;
-      margin-bottom: 8px;
-      color: white;
-      font: bold italic 11px monospace;
-      text-shadow: 1px 1px #66899a;
-    }
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  transform: rotate(-3deg);
+}
 
-    .track {
-      max-width: 290px;
-      height: 26px;
-      overflow: hidden;
-      border: 3px solid white;
-      border-radius: 18px;
-      background: #f0e6ae;
-      box-shadow: 0 0 0 2px #3d2b30;
-    }
+.logo span { color: #bd6986; }
 
-    .fill {
-      width: 0;
-      height: 100%;
-      border-radius: 18px;
-      background: linear-gradient(90deg, #89b9c9, #5d99b2);
-      animation: charge 3.2s ease-in-out forwards;
-    }
+.nav {
+  display: flex;
+  gap: 30px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
 
-    @keyframes charge {
-      to { width: 100%; }
-    }
+.nav a {
+  transition: .2s;
+}
 
-    .hint {
-      margin-top: 9px;
-      color: white;
-      font-size: 11px;
-      text-shadow: 1px 1px #66899a;
-    }
+.nav a:hover {
+  color: #b35d7e;
+  transform: translateY(-3px);
+}
 
-    .scene {
-      position: relative;
-      height: 100%;
-      min-height: 300px;
-      display: grid;
-      place-items: center;
-    }
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  align-items: center;
+  gap: 30px;
+  padding: 25px 0 45px;
+}
 
-    .sun {
-      position: absolute;
-      width: min(36vw, 370px);
-      height: min(36vw, 370px);
-      border: 7px solid #fffdf5;
-      border-radius: 50%;
-      background: #f0e6ae;
-      box-shadow: 12px 13px #282323;
-    }
+.left {
+  position: relative;
+  z-index: 2;
+  padding: 10px 0;
+}
 
-    .person {
-      position: absolute;
-      z-index: 2;
-      bottom: 17%;
-      left: 37%;
-      font-size: clamp(100px, 19vw, 210px);
-      filter: drop-shadow(3px 4px #38242d);
-      transform: scaleX(-1);
-    }
+.eyebrow {
+  display: inline-block;
+  background: var(--cream);
+  border: 1px solid #e8c2ce;
+  padding: 9px 18px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #986176;
+  box-shadow: 4px 5px 0 rgba(158, 91, 119, .18);
+  transform: rotate(-3deg);
+  margin-bottom: 30px;
+}
 
-    .desk {
-      position: absolute;
-      z-index: 3;
-      bottom: 13%;
-      left: 2%;
-      width: 80%;
-      height: 13px;
-      border: 3px solid #292323;
-      background: #d6c49e;
-    }
+.heading {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(58px, 7.5vw, 106px);
+  line-height: .98;
+  letter-spacing: -4px;
+  font-weight: 700;
+  margin: 0;
+}
 
-    .laptop {
-      position: absolute;
-      z-index: 4;
-      bottom: calc(13% + 17px);
-      left: 10%;
-      width: 105px;
-      height: 75px;
-      display: grid;
-      place-items: center;
-      border: 4px solid #292323;
-      background: #bac3c5;
-      font-size: 24px;
-      transform: skewY(-8deg);
-    }
+.heading .line {
+  display: block;
+  white-space: nowrap;
+  margin-bottom: 9px;
+}
 
-    .star {
-      position: absolute;
-      z-index: 2;
-      color: #282323;
-      font-size: 29px;
-      text-shadow: 2px 2px #f0e6ae;
-    }
+.cut {
+  display: inline-block;
+  padding: 0 13px 7px;
+  background: var(--cream);
+  border: 1px solid #e7c6cc;
+  box-shadow: 6px 7px 0 rgba(128, 74, 96, .15);
+  transform: rotate(-2deg);
+}
 
-    .star.one { top: 13%; right: 10%; }
-    .star.two { top: 33%; left: 7%; }
+.cut.pink {
+  color: #fff9f1;
+  background: #d784a1;
+  transform: rotate(1.8deg);
+  margin-left: 18px;
+}
 
-    @media (max-width: 650px) {
-      body { padding: 0; }
+.intro {
+  max-width: 440px;
+  margin: 27px 0 26px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #765765;
+  font-weight: 700;
+}
 
-      .intro {
-        width: 100%;
-        min-height: 100vh;
-        aspect-ratio: auto;
-        padding: 30px 24px 0;
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
+.intro strong {
+  color: #b45d7e;
+}
 
-      .welcome { font-size: 40px; }
-      h1 { font-size: 53px; }
-      .subtitle { margin: 12px 0 16px; }
-      .track, .charge-label { max-width: 265px; }
-      .scene { min-height: 255px; }
-      .sun { width: 215px; height: 215px; }
-      .person { bottom: 13%; font-size: 145px; }
-      .desk { bottom: 12%; left: 5%; width: 85%; }
-      .laptop {
-        bottom: calc(12% + 17px);
-        width: 80px;
-        height: 60px;
-      }
-    }
-  </style>
+.loading-card {
+  width: min(390px, 100%);
+  background: #fff9f2;
+  border: 1px solid #e6c3cd;
+  box-shadow: 6px 7px 0 rgba(150, 85, 112, .17);
+  padding: 16px 19px;
+  transform: rotate(-1deg);
+  position: relative;
+}
+
+.loading-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 40%;
+  width: 65px;
+  height: 17px;
+  background: rgba(255, 229, 140, .85);
+  transform: rotate(3deg);
+}
+
+.loading-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.progress {
+  height: 13px;
+  margin: 12px 0 9px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f0dce2;
+  border: 1px solid #e6c4ce;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: repeating-linear-gradient(
+    135deg,
+    #cf7896 0 9px,
+    #e89bb3 9px 18px
+  );
+}
+
+.loading-caption {
+  font-size: 11px;
+  font-weight: 800;
+  color: #9b7483;
+}
+
+.right {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.orbit {
+  width: min(390px, 34vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, #fff1e9 0 5%, transparent 6%),
+    radial-gradient(circle at 50% 50%, #f8dce1, #e9afc2);
+  border: 2px dashed rgba(160, 96, 122, .48);
+  box-shadow:
+    0 0 0 12px rgba(255, 248, 239, .35),
+    0 0 0 15px rgba(255,255,255,.3),
+    12px 18px 0 rgba(153, 83, 114, .12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.orbit::after {
+  content: "MY LITTLE UNIVERSE";
+  position: absolute;
+  bottom: 24px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 900;
+  color: #966579;
+}
+
+.character {
+  width: 85%;
+  max-width: 330px;
+  position: relative;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform .15s ease-out;
+}
+
+.character svg {
+  width: 100%;
+  display: block;
+}
+
+.star {
+  position: absolute;
+  color: var(--yellow);
+  font-size: 40px;
+  text-shadow: 2px 3px 0 #b77c8a;
+  animation: float 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+.star.one { top: 2%; left: 2%; }
+.star.two { top: 25%; right: -3%; font-size: 31px; animation-delay: .7s; }
+.star.three { bottom: 8%; left: 0; font-size: 27px; animation-delay: 1.2s; }
+
+.doodle {
+  position: absolute;
+  color: #fff5cb;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.doodle.one { top: 10%; right: -5%; transform: rotate(9deg); }
+.doodle.two { bottom: 17%; right: -8%; transform: rotate(-8deg); }
+
+.sticker {
+  position: absolute;
+  right: -1%;
+  bottom: 7%;
+  padding: 10px 14px;
+  background: #fff7e9;
+  color: #98627a;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 3px 4px 0 rgba(120, 69, 90, .18);
+  transform: rotate(8deg);
+  z-index: 4;
+}
+
+.bottom-note {
+  text-align: center;
+  padding: 0 0 23px;
+  color: #946a7b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@media (min-width: 761px) {
+  .page {
+    min-height: min(100svh, 810px);
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    aspect-ratio: auto;
+    min-height: 100svh;
+    padding: 0 6%;
+  }
+
+  .topbar {
+    padding: 22px 0;
+  }
+
+  .nav {
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: .3px;
+  }
+
+  .logo { font-size: 18px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 25px 0 35px;
+    gap: 15px;
+  }
+
+  .heading {
+    font-size: clamp(55px, 12vw, 84px);
+    letter-spacing: -3px;
+  }
+
+  .right { min-height: 340px; }
+
+  .orbit { width: min(320px, 78vw); }
+
+  .intro { font-size: 13px; }
+}
+
+@media (max-width: 420px) {
+  .nav { gap: 8px; }
+  .heading { font-size: 52px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="intro" id="intro">
-    <section class="copy">
-      <div class="welcome">WELCOME TO</div>
-      <h1>我的<span>小小</span><br>创作星球！</h1>
-      <p class="subtitle">LOADING MY PORTFOLIO</p>
+<div class="page">
 
-      <div class="charge-label">
-        <span>灵感能量加载中</span>
-        <span id="percent">0%</span>
-      </div>
-      <div class="track"><div class="fill"></div></div>
-      <div class="hint">✦ 正在整理作品和奇思妙想…</div>
-    </section>
+<header class="topbar">
+  <a class="logo" href="index.html">MY MOON <span>✦</span></a>
+  <nav class="nav">
+    <a href="about.html">ABOUT</a>
+    <a href="projects.html">WORKS</a>
+    <a href="journal.html">JOURNAL</a>
+    <a href="contact.html">SAY HI</a>
+  </nav>
+</header>
 
-    <section class="scene" aria-label="漫画人物在桌前使用电脑">
-      <div class="sun"></div>
-      <span class="star one">✦</span>
-      <span class="star two">✧</span>
-      <div class="person">👩🏻‍💻</div>
-      <div class="laptop">✦</div>
-      <div class="desk"></div>
-    </section>
-  </main>
+<main class="hero">
 
-  <script>
-    const percent = document.getElementById("percent");
-    const start = performance.now();
-    const duration = 3200;
+<section class="left">
 
-    function updateProgress(now) {
-      const value = Math.min(100, Math.floor((now - start) / duration * 100));
-      percent.textContent = value + "%";
+  <div class="eyebrow">✳ WELCOME TO MY MOON ✳</div>
 
-      if (value < 100) {
-        requestAnimationFrame(updateProgress);
-      }
-    }
+  <h1 class="heading">
+    <span class="line"><span class="cut">WELCOME TO</span></span>
+    <span class="line"><span class="cut pink">WORLD!</span></span>
+  </h1>
 
-    requestAnimationFrame(updateProgress);
-  </script>
+  <p class="intro">
+    Hi, I'm <strong>阿球</strong> ♡
+    <br>
+    一个喜欢观察、记录和创造的新闻传播专业学生。
+    这里收藏着我的灵感、作品，以及关于内容创作与数字媒体的探索。
+  </p>
+
+  <div class="loading-card">
+    <div class="loading-top">
+      <span>LOADING MY MOON!</span>
+      <span id="percent">0%</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="loading-caption" id="loadingText">
+      阿球能量加载中…… ✦
+    </div>
+  </div>
+
+</section>
+
+<section class="right" id="scene">
+
+  <div class="orbit">
+
+    <span class="star one">✳</span>
+    <span class="star two">✦</span>
+    <span class="star three">✧</span>
+
+    <span class="doodle one">WOW!</span>
+    <span class="doodle two">♡ DREAM BIG</span>
+
+    <div class="character" id="character">
+      <svg viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- 马尾 -->
+        <path d="M226 91 C292 45 317 112 278 158 C263 175 283 197 254 207 C224 207 220 170 238 146 C253 121 246 112 226 130Z"
+          fill="#55372f" stroke="#392b2a" stroke-width="5"/>
+
+        <path d="M266 102 Q300 126 269 160"
+          fill="none" stroke="#87604c" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- 身体 -->
+        <path d="M89 310 Q92 244 142 232 L219 232 Q271 247 276 315 L286 359 L74 359Z"
+          fill="#f8f0e9" stroke="#654a4d" stroke-width="5"/>
+
+        <path d="M143 244 Q180 269 219 244 L236 359 L121 359Z"
+          fill="#e9a5b9"/>
+
+        <!-- 脖子 -->
+        <path d="M157 217 L157 252 Q180 275 205 251 L201 215Z"
+          fill="#f5c6aa" stroke="#654a4d" stroke-width="4"/>
+
+        <!-- 脸 -->
+        <ellipse cx="181" cy="155" rx="91" ry="104"
+          fill="#f7c9ae" stroke="#654a4d" stroke-width="5"/>
+
+        <!-- 头发 -->
+        <path d="M91 160 Q76 67 154 47 Q237 22 271 105 Q285 143 266 183 L248 121 Q218 112 196 84 Q157 126 99 128Z"
+          fill="#55372f" stroke="#392b2a" stroke-width="5"/>
+
+        <path d="M105 119 Q133 113 158 81 Q183 111 213 111"
+          fill="none" stroke="#88604d" stroke-width="7" stroke-linecap="round"/>
+
+        <path d="M100 128 Q132 126 157 88 Q170 122 193 125 Q215 127 230 112 L255 146 Q221 145 204 160 Q180 135 157 157 Q131 136 105 156Z"
+          fill="#55372f"/>
+
+        <!-- 泳镜 -->
+        <g stroke="#654a4d" stroke-width="5">
+          <rect x="102" y="146" width="67" height="43" rx="16" fill="#fff8ed"/>
+          <rect x="184" y="146" width="67" height="43" rx="16" fill="#fff8ed"/>
+          <path d="M169 163 Q177 157 184 163" fill="none"/>
+        </g>
+
+        <g fill="#b9d7d1" opacity=".9">
+          <rect x="110" y="153" width="50" height="28" rx="10"/>
+          <rect x="192" y="153" width="50" height="28" rx="10"/>
+        </g>
+
+        <g fill="#fff" opacity=".9">
+          <ellipse cx="124" cy="159" rx="8" ry="4"/>
+          <ellipse cx="206" cy="159" rx="8" ry="4"/>
+        </g>
+
+        <!-- 表情 -->
+        <path d="M158 204 Q181 220 201 202"
+          fill="none" stroke="#a75e68" stroke-width="4" stroke-linecap="round"/>
+
+        <circle cx="106" cy="203" r="10" fill="#e99ba4" opacity=".65"/>
+        <circle cx="250" cy="203" r="10" fill="#e99ba4" opacity=".65"/>
+
+        <!-- 电脑 -->
+        <path d="M115 284 L245 284 L261 346 L98 346Z"
+          fill="#f4e8e1" stroke="#654a4d" stroke-width="5" stroke-linejoin="round"/>
+
+        <path d="M91 346 L268 346 L282 359 L78 359Z"
+          fill="#d69bad" stroke="#654a4d" stroke-width="4" stroke-linejoin="round"/>
+
+        <path d="M171 350 L194 350"
+          stroke="#fff4e9" stroke-width="3" stroke-linecap="round"/>
+
+        <path d="M180 309 l8 8 -8 8 -8 -8Z" fill="#d987a5"/>
+
+      </svg>
+    </div>
+
+    <div class="sticker">阿球的星球 ♡</div>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="bottom-note">
+  MADE OF LITTLE DREAMS & BIG IDEAS · ✦ · 2026
+</footer>
+
+</div>
+
+<script>
+const fill = document.getElementById('progressFill');
+const percent = document.getElementById('percent');
+const loadingText = document.getElementById('loadingText');
+
+let progress = 0;
+
+const timer = setInterval(() => {
+  progress += 1;
+
+  fill.style.width = progress + '%';
+  percent.textContent = progress + '%';
+
+  if (progress >= 100) {
+    clearInterval(timer);
+
+    loadingText.textContent = '阿球能量已充满！正在进入小月球 ♡';
+
+    setTimeout(() => {
+      window.location.href = 'about.html';
+    }, 800);
+  }
+}, 35);
+
+// 鼠标移动时，人物轻微跟随
+const scene = document.getElementById('scene');
+const character = document.getElementById('character');
+
+scene.addEventListener('mousemove', (event) => {
+  const rect = scene.getBoundingClientRect();
+
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+  character.style.setProperty('--mx', `${x * 12}px`);
+  character.style.setProperty('--my', `${y * 12}px`);
+});
+
+scene.addEventListener('mouseleave', () => {
+  character.style.setProperty('--mx', '0px');
+  character.style.setProperty('--my', '0px');
+});
+</script>
+
 </body>
 </html>
