@@ -5,8 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的创作星球</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -14,7 +17,7 @@
       display: grid;
       place-items: center;
       padding: 18px;
-      background: #dceaf0;
+      background: #9bc8e3;
       font-family: Arial, "Noto Sans SC", sans-serif;
     }
 
@@ -27,8 +30,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      background-color: #fbf9f0;
-      background-image: radial-gradient(#d8d4c6 1px, transparent 1px);
+      background-color: #d8ecf8;
+      background-image:
+        radial-gradient(#a7cde2 1px, transparent 1px);
       background-size: 12px 12px;
     }
 
@@ -37,9 +41,10 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 5% 100%, #d4e8ef 0 19%, transparent 44%),
-        radial-gradient(ellipse at -3% 65%, #c5dce7 0 13%, transparent 35%),
-        radial-gradient(ellipse at 12% 110%, #e8e1c8 0 24%, transparent 48%);
+        radial-gradient(ellipse at 5% 100%, #8fc1df 0 19%, transparent 44%),
+        radial-gradient(ellipse at -3% 65%, #a5d1e8 0 13%, transparent 35%),
+        radial-gradient(ellipse at 12% 110%, #c0d9e8 0 24%, transparent 48%);
+      pointer-events: none;
     }
 
     .copy {
@@ -49,28 +54,31 @@
     }
 
     .welcome {
-      color: #28201e;
+      color: #173d58;
       font-size: clamp(30px, 6vw, 70px);
       font-weight: 1000;
       letter-spacing: -.06em;
-      text-shadow: 3px 3px #d4e8ef, -2px -2px white;
+      text-shadow: 3px 3px #8fc1df, -2px -2px white;
       transform: rotate(-3deg);
     }
 
     h1 {
-      color: #292322;
+      color: #173d58;
       font-size: clamp(36px, 6vw, 74px);
       font-weight: 1000;
       line-height: .98;
       letter-spacing: -.06em;
-      text-shadow: 3px 3px #d4e8ef, -2px -2px white;
+      text-shadow: 3px 3px #8fc1df, -2px -2px white;
       transform: rotate(-2deg);
     }
 
-    h1 span { color: #709caf; }
+    h1 span {
+      color: #397fa5;
+    }
 
     .subtitle {
       margin: 17px 0 28px;
+      color: #416d86;
       font: italic 11px monospace;
       letter-spacing: .12em;
     }
@@ -80,9 +88,9 @@
       justify-content: space-between;
       max-width: 290px;
       margin-bottom: 8px;
-      color: white;
+      color: #fff;
       font: bold italic 11px monospace;
-      text-shadow: 1px 1px #66899a;
+      text-shadow: 1px 1px #315e7b;
     }
 
     .track {
@@ -91,27 +99,29 @@
       overflow: hidden;
       border: 3px solid white;
       border-radius: 18px;
-      background: #f0e6ae;
-      box-shadow: 0 0 0 2px #3d2b30;
+      background: #c3e2f2;
+      box-shadow: 0 0 0 2px #244c67;
     }
 
     .fill {
       width: 0;
       height: 100%;
       border-radius: 18px;
-      background: linear-gradient(90deg, #89b9c9, #5d99b2);
+      background: linear-gradient(90deg, #6db5dc, #287ba8);
       animation: charge 3.2s ease-in-out forwards;
     }
 
     @keyframes charge {
-      to { width: 100%; }
+      to {
+        width: 100%;
+      }
     }
 
     .hint {
       margin-top: 9px;
-      color: white;
+      color: #fff;
       font-size: 11px;
-      text-shadow: 1px 1px #66899a;
+      text-shadow: 1px 1px #315e7b;
     }
 
     .scene {
@@ -126,10 +136,10 @@
       position: absolute;
       width: min(36vw, 370px);
       height: min(36vw, 370px);
-      border: 7px solid #fffdf5;
+      border: 7px solid #fff;
       border-radius: 50%;
-      background: #f0e6ae;
-      box-shadow: 12px 13px #282323;
+      background: #a9d4eb;
+      box-shadow: 12px 13px #244c67;
     }
 
     .person {
@@ -138,7 +148,7 @@
       bottom: 17%;
       left: 37%;
       font-size: clamp(100px, 19vw, 210px);
-      filter: drop-shadow(3px 4px #38242d);
+      filter: drop-shadow(3px 4px #244c67);
       transform: scaleX(-1);
     }
 
@@ -149,8 +159,8 @@
       left: 2%;
       width: 80%;
       height: 13px;
-      border: 3px solid #292323;
-      background: #d6c49e;
+      border: 3px solid #244c67;
+      background: #91b9cf;
     }
 
     .laptop {
@@ -162,8 +172,9 @@
       height: 75px;
       display: grid;
       place-items: center;
-      border: 4px solid #292323;
-      background: #bac3c5;
+      border: 4px solid #244c67;
+      background: #d2e8f4;
+      color: #397fa5;
       font-size: 24px;
       transform: skewY(-8deg);
     }
@@ -171,16 +182,25 @@
     .star {
       position: absolute;
       z-index: 2;
-      color: #282323;
+      color: #fff;
       font-size: 29px;
-      text-shadow: 2px 2px #f0e6ae;
+      text-shadow: 2px 2px #397fa5;
     }
 
-    .star.one { top: 13%; right: 10%; }
-    .star.two { top: 33%; left: 7%; }
+    .star.one {
+      top: 13%;
+      right: 10%;
+    }
+
+    .star.two {
+      top: 33%;
+      left: 7%;
+    }
 
     @media (max-width: 650px) {
-      body { padding: 0; }
+      body {
+        padding: 0;
+      }
 
       .intro {
         width: 100%;
@@ -191,14 +211,42 @@
         grid-template-rows: auto 1fr;
       }
 
-      .welcome { font-size: 40px; }
-      h1 { font-size: 53px; }
-      .subtitle { margin: 12px 0 16px; }
-      .track, .charge-label { max-width: 265px; }
-      .scene { min-height: 255px; }
-      .sun { width: 215px; height: 215px; }
-      .person { bottom: 13%; font-size: 145px; }
-      .desk { bottom: 12%; left: 5%; width: 85%; }
+      .welcome {
+        font-size: 40px;
+      }
+
+      h1 {
+        font-size: 53px;
+      }
+
+      .subtitle {
+        margin: 12px 0 16px;
+      }
+
+      .track,
+      .charge-label {
+        max-width: 265px;
+      }
+
+      .scene {
+        min-height: 255px;
+      }
+
+      .sun {
+        width: 215px;
+        height: 215px;
+      }
+
+      .person {
+        bottom: 13%;
+        font-size: 145px;
+      }
+
+      .desk {
+        bottom: 12%;
+        left: 5%;
+        width: 85%;
+      }
 
       .laptop {
         bottom: calc(12% + 17px);
@@ -211,9 +259,15 @@
 
 <body>
   <main class="intro" id="intro">
+
     <section class="copy">
       <div class="welcome">WELCOME TO</div>
-      <h1>我的<span>小小</span><br>创作星球！</h1>
+
+      <h1>
+        我的<span>小小</span><br>
+        创作星球！
+      </h1>
+
       <p class="subtitle">LOADING MY PORTFOLIO</p>
 
       <div class="charge-label">
@@ -225,22 +279,28 @@
         <div class="fill"></div>
       </div>
 
-      <div class="hint">✦ 正在整理作品和奇思妙想…</div>
+      <div class="hint">
+        ✦ 正在整理作品和奇思妙想…
+      </div>
     </section>
 
     <section class="scene" aria-label="漫画人物在桌前使用电脑">
       <div class="sun"></div>
+
       <span class="star one">✦</span>
       <span class="star two">✧</span>
+
       <div class="person">👩🏻‍💻</div>
       <div class="laptop">✦</div>
       <div class="desk"></div>
     </section>
+
   </main>
 
   <script>
     const percent = document.getElementById("percent");
     const hint = document.querySelector(".hint");
+
     const start = performance.now();
     const duration = 3200;
 
@@ -265,8 +325,6 @@
 
     requestAnimationFrame(updateProgress);
   </script>
-</body>
-</html>
 
 </body>
 </html>
