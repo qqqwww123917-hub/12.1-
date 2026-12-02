@@ -1,331 +1,584 @@
 
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Little World</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Welcome to My Little World</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Baloo+2:wght@700;800&family=Patrick+Hand&display=swap" />
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: #9bc8e3;
-      font-family: Arial, "Noto Sans SC", sans-serif;
-    }
+<style>
+:root {
+  --ink: #344b60;
+  --paper: #eaf3fb;
+  --ink2: #617b91;
+  --blue: #a9cce7;
+}
 
-    .intro {
-      width: min(1160px, calc((100vw - 36px) * 16 / 9), calc((100vh - 36px) * 16 / 9));
-      aspect-ratio: 16 / 9;
-      position: relative;
-      overflow: hidden;
-      padding: clamp(24px, 5vw, 65px);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      background-color: #d8ecf8;
-      background-image: radial-gradient(#a7cde2 1px, transparent 1px);
-      background-size: 12px 12px;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .intro::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 5% 100%, #8fc1df 0 19%, transparent 44%),
-        radial-gradient(ellipse at -3% 65%, #a5d1e8 0 13%, transparent 35%),
-        radial-gradient(ellipse at 12% 110%, #c0d9e8 0 24%, transparent 48%);
-      pointer-events: none;
-    }
+html, body {
+  width: 100%;
+  height: 100%;
+}
 
-    .copy {
-      position: relative;
-      z-index: 2;
-      align-self: start;
-    }
+body {
+  font-family: "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
 
-    .welcome {
-      color: #173d58;
-      font-size: clamp(30px, 6vw, 70px);
-      font-weight: 1000;
-      letter-spacing: -.06em;
-      text-shadow: 3px 3px #8fc1df, -2px -2px white;
-      transform: rotate(-3deg);
-    }
+/* ===== 背景纸张纹理 ===== */
 
-    h1 {
-      color: #173d58;
-      font-size: clamp(36px, 6vw, 74px);
-      font-weight: 1000;
-      line-height: .98;
-      letter-spacing: -.06em;
-      text-shadow: 3px 3px #8fc1df, -2px -2px white;
-      transform: rotate(-2deg);
-      margin-top: 18px;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 
-    h1 span {
-      color: #397fa5;
-    }
+  background:
+    radial-gradient(1100px 650px at 18% 12%, rgba(205,233,255,.55), transparent 60%),
+    radial-gradient(900px 600px at 85% 88%, rgba(215,244,226,.3), transparent 60%),
+    radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
+    radial-gradient(rgba(120,160,200,.08) 1px, transparent 1px);
 
-    .subtitle {
-      margin: 17px 0 28px;
-      color: #416d86;
-      font: italic 11px monospace;
-      letter-spacing: .12em;
-    }
+  background-size: auto, auto, 26px 26px, 14px 14px;
+  background-position: 0 0, 0 0, 0 0, 7px 9px;
+}
 
-    .charge-label {
-      display: flex;
-      justify-content: space-between;
-      max-width: 290px;
-      margin-bottom: 8px;
-      color: #fff;
-      font: bold italic 11px monospace;
-      text-shadow: 1px 1px #315e7b;
-    }
+/* ===== 第一幕：加载页面 ===== */
 
-    .track {
-      max-width: 290px;
-      height: 26px;
-      overflow: hidden;
-      border: 3px solid white;
-      border-radius: 18px;
-      background: #c3e2f2;
-      box-shadow: 0 0 0 2px #244c67;
-    }
+#splash {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity .7s ease, transform .7s ease;
+}
 
-    .fill {
-      width: 0;
-      height: 100%;
-      border-radius: 18px;
-      background: linear-gradient(90deg, #6db5dc, #287ba8);
-      animation: charge 3.2s ease-in-out forwards;
-    }
+#splash.leave {
+  opacity: 0;
+  transform: scale(.985);
+}
 
-    @keyframes charge {
-      to {
-        width: 100%;
-      }
-    }
+.scene {
+  position: relative;
+  width: min(1080px, 94vw);
+  aspect-ratio: 2047 / 1152;
+}
 
-    .hint {
-      margin-top: 9px;
-      color: #fff;
-      font-size: 11px;
-      text-shadow: 1px 1px #315e7b;
-    }
+/* 原始插画 */
 
-    .scene {
-      position: relative;
-      height: 100%;
-      min-height: 300px;
-      display: grid;
-      place-items: center;
-    }
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(6px 10px 14px rgba(80,120,160,.22));
 
-    .sun {
-      position: absolute;
-      width: min(36vw, 370px);
-      height: min(36vw, 370px);
-      border: 7px solid #fff;
-      border-radius: 50%;
-      background: #a9d4eb;
-      box-shadow: 12px 13px #244c67;
-    }
+  animation: gentleFloat 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
 
-    .person {
-      position: absolute;
-      z-index: 2;
-      bottom: 17%;
-      left: 37%;
-      font-size: clamp(100px, 19vw, 210px);
-      filter: drop-shadow(3px 4px #244c67);
-      transform: scaleX(-1);
-    }
+/* ===== 手写标题 ===== */
 
-    .desk {
-      position: absolute;
-      z-index: 3;
-      bottom: 13%;
-      left: 2%;
-      width: 80%;
-      height: 13px;
-      border: 3px solid #244c67;
-      background: #91b9cf;
-    }
+.welcome-title {
+  position: absolute;
+  z-index: 3;
+  left: 11.5%;
+  top: 17%;
+  width: 47%;
 
-    .laptop {
-      position: absolute;
-      z-index: 4;
-      bottom: calc(13% + 17px);
-      left: 10%;
-      width: 105px;
-      height: 75px;
-      display: grid;
-      place-items: center;
-      border: 4px solid #244c67;
-      background: #d2e8f4;
-      color: #397fa5;
-      font-size: 24px;
-      transform: skewY(-8deg);
-    }
+  color: #344b60;
+  font-family: "Patrick Hand", cursive;
+  font-weight: normal;
+  line-height: .95;
+  letter-spacing: .015em;
 
-    .star {
-      position: absolute;
-      z-index: 2;
-      color: #fff;
-      font-size: 29px;
-      text-shadow: 2px 2px #397fa5;
-    }
+  transform: rotate(-2deg);
+  animation: titleAppear 1s ease both;
+}
 
-    .star.one {
-      top: 13%;
-      right: 10%;
-    }
+.welcome-small {
+  display: block;
+  font-size: clamp(23px, 3.4vw, 42px);
+  margin-bottom: 5px;
+}
 
-    .star.two {
-      top: 33%;
-      left: 7%;
-    }
+.welcome-big {
+  display: block;
+  font-size: clamp(34px, 5.2vw, 66px);
+  line-height: .95;
+}
 
-    @media (max-width: 650px) {
-      body {
-        padding: 0;
-      }
+.welcome-big span {
+  color: #719ab8;
+}
 
-      .intro {
-        width: 100%;
-        min-height: 100vh;
-        aspect-ratio: auto;
-        padding: 30px 24px 0;
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
+/* 标题旁边的小涂鸦 */
 
-      .welcome {
-        font-size: 40px;
-      }
+.title-star {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  color: #e6b967;
+  font-size: clamp(20px, 3vw, 34px);
+  animation: starTwinkle 2.4s ease-in-out infinite;
+}
 
-      h1 {
-        font-size: 53px;
-      }
+.title-underline {
+  width: 65%;
+  height: 3px;
+  margin-top: 12px;
+  background: #9bbbd4;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+  opacity: .8;
+}
 
-      .subtitle {
-        margin: 12px 0 16px;
-      }
+/* ===== 人物动态装饰 ===== */
 
-      .track,
-      .charge-label {
-        max-width: 265px;
-      }
+/* 轻轻跳动的打字提示 */
 
-      .scene {
-        min-height: 255px;
-      }
+.typing-note {
+  position: absolute;
+  z-index: 4;
+  right: 13%;
+  top: 53%;
 
-      .sun {
-        width: 215px;
-        height: 215px;
-      }
+  color: #557995;
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(13px, 1.8vw, 19px);
+  letter-spacing: .08em;
 
-      .person {
-        bottom: 13%;
-        font-size: 145px;
-      }
+  transform: rotate(5deg);
+  animation: noteFloat 2.5s ease-in-out infinite;
+}
 
-      .desk {
-        bottom: 12%;
-        left: 5%;
-        width: 85%;
-      }
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 4px;
+}
 
-      .laptop {
-        bottom: calc(12% + 17px);
-        width: 80px;
-        height: 60px;
-      }
-    }
-  </style>
+.typing-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #719ab8;
+  animation: typing 1s infinite;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: .3s;
+}
+
+/* 周围的手绘星星 */
+
+.doodle {
+  position: absolute;
+  z-index: 3;
+  color: #e7bd70;
+  font-size: clamp(17px, 2.5vw, 27px);
+  pointer-events: none;
+}
+
+.doodle.one {
+  right: 8%;
+  top: 30%;
+  animation: starTwinkle 2s infinite;
+}
+
+.doodle.two {
+  right: 44%;
+  bottom: 14%;
+  color: #8eb4d2;
+  animation: starTwinkle 2.8s .5s infinite;
+}
+
+.doodle.three {
+  left: 48%;
+  top: 18%;
+  color: #e8c8cf;
+  animation: starTwinkle 2.3s .8s infinite;
+}
+
+/* ===== 加载条 ===== */
+
+.loader {
+  position: absolute;
+  z-index: 5;
+  left: 11.5%;
+  top: 68.5%;
+  width: 33%;
+}
+
+.loader .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  font-size: clamp(10px, 1.2vw, 14px);
+  letter-spacing: .1em;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+
+.loader .row b {
+  font-family: "Baloo 2", sans-serif;
+  font-size: clamp(13px, 1.5vw, 18px);
+  color: #2b3f52;
+}
+
+.track {
+  height: 16px;
+  border: 2px solid #bcd6ea;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 2px 3px 0 rgba(70,110,150,.15);
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #ffe28a,
+    #ffd7e3 45%,
+    #cde9ff
+  );
+
+  transition: width .08s linear;
+}
+
+/* ===== 第二幕：加载完成后的页面 ===== */
+
+#next {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 28px;
+
+  background: var(--paper);
+  padding: 24px;
+}
+
+#next h2 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: clamp(26px, 4vw, 40px);
+  color: var(--ink);
+}
+
+#next p {
+  color: var(--ink2);
+  letter-spacing: .08em;
+}
+
+.cards {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  border: 2px dashed #9cc4e4;
+  border-radius: 18px;
+  background: rgba(255,255,255,.6);
+  padding: 22px 30px;
+  min-width: 150px;
+  text-align: center;
+  box-shadow: 2px 3px 0 rgba(70,110,150,.15);
+  transition: transform .25s ease, background .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-2deg);
+  background: white;
+}
+
+.card h3 {
+  font-family: "Baloo 2", sans-serif;
+  margin-bottom: 6px;
+}
+
+.card span {
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+/* ===== 动画 ===== */
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: .55;
+    transform: scale(.85) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+  }
+}
+
+@keyframes noteFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    opacity: .25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+}
+
+/* ===== 手机端 ===== */
+
+@media (max-width: 720px) {
+  #splash {
+    padding: 10px;
+  }
+
+  .scene {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .scene img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .welcome-title {
+    left: 8%;
+    top: 15%;
+    width: 55%;
+  }
+
+  .welcome-small {
+    font-size: clamp(19px, 5vw, 29px);
+  }
+
+  .welcome-big {
+    font-size: clamp(25px, 6.5vw, 39px);
+  }
+
+  .loader {
+    left: 9%;
+    top: 67%;
+    width: 40%;
+  }
+
+  .typing-note {
+    right: 5%;
+    top: 53%;
+    font-size: 12px;
+  }
+
+  .doodle.one {
+    right: 5%;
+  }
+}
+
+/* 减少动态效果的系统设置 */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="intro" id="intro">
 
-    <section class="copy">
-      <div class="welcome">WELCOME TO</div>
+<!-- 第一幕：加载动画 -->
 
-      <h1>
+<section id="splash">
+
+  <div class="scene">
+
+    <!-- 原来的女孩插画 -->
+    <img
+      src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fk4nbGmtPoNnnpxHOaUc5vHdnzf"
+      alt="蓝色手账风女孩坐在电脑前"
+    />
+
+    <!-- 手写标题 -->
+    <div class="welcome-title">
+      <span class="welcome-small">WELCOME TO</span>
+      <span class="welcome-big">
         MY LITTLE<br>
         <span>WORLD!</span>
-      </h1>
+      </span>
+      <div class="title-underline"></div>
+      <span class="title-star">✦</span>
+    </div>
 
-      <p class="subtitle">LOADING MY PORTFOLIO</p>
+    <!-- 打字动态提示 -->
+    <div class="typing-note">
+      typing
+      <span class="typing-dots">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+    </div>
 
-      <div class="charge-label">
-        <span>MY CREATIVE ENERGY</span>
-        <span id="percent">0%</span>
+    <!-- 手绘星星 -->
+    <span class="doodle one">✧</span>
+    <span class="doodle two">✦</span>
+    <span class="doodle three">✳</span>
+
+    <!-- 加载条 -->
+    <div class="loader">
+
+      <div class="row">
+        <span>LOADING MY PORTFOLIO</span>
+        <b id="percent">1%</b>
       </div>
 
       <div class="track">
-        <div class="fill"></div>
+        <div class="fill" id="fill"></div>
       </div>
 
-      <div class="hint">
-        ✦ Loading my ideas and creations...
-      </div>
-    </section>
+    </div>
 
-    <section class="scene" aria-label="A girl working at her computer">
-      <div class="sun"></div>
+  </div>
+</section>
 
-      <span class="star one">✦</span>
-      <span class="star two">✧</span>
+<!-- 第二幕：加载完成后的占位首页 -->
 
-      <div class="person">👩🏻‍💻</div>
-      <div class="laptop">✦</div>
-      <div class="desk"></div>
-    </section>
+<main id="next">
 
-  </main>
+  <h2>Hi, welcome to my little world! ✦</h2>
 
-  <script>
-    const percent = document.getElementById("percent");
-    const hint = document.querySelector(".hint");
+  <p>加载完成，这里是下一页的占位区域。</p>
 
-    const start = performance.now();
-    const duration = 3200;
+  <div class="cards">
 
-    function updateProgress(now) {
-      const value = Math.min(
-        100,
-        Math.floor((now - start) / duration * 100)
-      );
+    <div class="card">
+      <h3>About</h3>
+      <span>关于我</span>
+    </div>
 
-      percent.textContent = value + "%";
+    <div class="card">
+      <h3>Projects</h3>
+      <span>作品集合</span>
+    </div>
 
-      if (value < 100) {
-        requestAnimationFrame(updateProgress);
-      } else {
-        hint.textContent = "✦ All charged! Welcome to my world...";
+    <div class="card">
+      <h3>Contact</h3>
+      <span>联系我</span>
+    </div>
 
-        setTimeout(() => {
-          window.location.href = "about.html";
-        }, 800);
-      }
+  </div>
+</main>
+
+<script>
+  // 如果要跳转到真实页面，在这里填写链接
+  // 例如：const NEXT_PAGE_URL = "about.html";
+  // 留空则展示下面的占位首页
+
+  const NEXT_PAGE_URL = "";
+
+  const fill = document.getElementById("fill");
+  const percent = document.getElementById("percent");
+  const splash = document.getElementById("splash");
+  const next = document.getElementById("next");
+
+  const DURATION = 3600;
+  const start = performance.now();
+
+  function ease(k) {
+    return k < .5
+      ? 2 * k * k
+      : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  }
+
+  function tick(now) {
+    const k = Math.min(1, (now - start) / DURATION);
+    const p = Math.max(1, Math.round(ease(k) * 100));
+
+    fill.style.width = p + "%";
+    percent.textContent = p + "%";
+
+    if (k < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      setTimeout(finish, 350);
     }
+  }
 
-    requestAnimationFrame(updateProgress);
-  </script>
+  requestAnimationFrame(tick);
+
+  function finish() {
+    splash.classList.add("leave");
+
+    setTimeout(() => {
+      if (NEXT_PAGE_URL) {
+        window.location.href = NEXT_PAGE_URL;
+      } else {
+        splash.style.display = "none";
+        next.style.display = "flex";
+      }
+    }, 600);
+  }
+</script>
 
 </body>
 </html>
-
